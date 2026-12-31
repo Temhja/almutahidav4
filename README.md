@@ -1,19 +1,20 @@
-# الشركة المتحدة للتوابل — موقع الطلب
+# الشركة المتحدة للتوابل: المنيو التفاعلي
 
-موقع طلب تفاعلي للمطاعم: دائرة الخلطات التسعة الأكثر طلباً، كتالوج كامل بالأقسام والبحث، وصل يطبع الطلب، والطلب يروح للواتساب.
+الزبون يختار الأكلة، يكبس على أي جزء منها، تطلعله الخلطة والأوزان، والطلبية تروح للواتساب. وجوه كل الأصناف ويا البحث.
 
-## الإعدادات (أول السكربت داخل `index.html`)
-| الإعداد | الوصف |
+## وين أغيّر شنو
+| الملف | شنو بيه |
 |---|---|
-| `WHATSAPP` | رقم الطلبات — حالياً `9647711888922` |
-| `META_PIXEL_ID` | رقم Meta Pixel من Events Manager (فارغ حالياً) |
-| `DELIVERY_FEE` | أجور التوصيل داخل بغداد — حالياً 5,000 |
-| `SIZES` | الأوزان 1 / 5 / 10 كغم والمعامل `mult` لكل وزن |
-| `PRICE_NOTE` | نص السعر — حالياً "السعر لكل كيلو" |
+| `js/config.js` | رقم الواتساب، رقم البكسل، التوصيل، الأوزان وخصم الجملة (`mult`)، والأكلات ونقاطها |
+| `js/catalog.js` | الأصناف والأسعار. `price: null` يعني السعر يتأكد بالواتساب |
+| `assets/p/` | صور المنتجات (اسم الملف = رقم المنتج) |
+| `assets/dish/` | صور الأكلات، و`-t` هي النسخة الصغيرة |
+
+## روابط الإعلانات
+كل أكلة إلها رابط يفتحها مباشرة: `#shawarma-meat` `#shawarma-chicken` `#crispy` `#burger-meat` `#burger-chicken` `#fries` `#grill` `#rizo` `#kabsa` `#mandi`
 
 ## أحداث البكسل
-`PageView` · `ViewContent` · `AddToCart` · `InitiateCheckout` · `Contact` + `WhatsAppOrder` (custom) مع القيمة ورقم الطلب.
+`PageView` · `ViewContent` · `Search` · `AddToCart` · `InitiateCheckout` · `Contact` · `WhatsAppOrder` (custom). تشتغل بعد ما ينحط `META_PIXEL_ID`.
 
 ## النشر
-ملف واحد `index.html` بالجذر. على Hostinger: Websites → Advanced → Git، اربط هذا الريبو على فرع `main` ومجلد `public_html`.
-الصور تنقرا من Google Drive (مجلد products لازم يبقى "أي شخص عنده الرابط") ومن Higgsfield.
+Hostinger يقرأ فرع `main` بمجلد `public_html`. ماكو خطوة build.
