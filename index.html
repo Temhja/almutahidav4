@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>منيو المتحدة للتوابل</title>
-<meta name="claude:search" content="Interactive Arabic menu for a spice supplier to restaurants. The visitor picks a dish such as shawarma, crispy chicken or a burger, taps parts of the dish photo to see which spice mix makes it, chooses 1, 5 or 10 kg and sends the order on WhatsApp. Dark green page with large food photos, then a searchable list of every product.">
-<meta name="description" content="اختار الأكلة اللي بمنيو مطعمك وشوف خلطاتها. شاورما، كرسبي، برگر، بطاطا، مشاوي ومندي، بأوزان 1 و5 و10 كيلو. الطلب يوصل عالواتساب.">
+<title>المتحدة للتوابل: بهارات وخلطات المطاعم</title>
+<meta name="claude:search" content="Interactive Arabic spice catalogue for a supplier to restaurants. The visitor picks a dish such as shawarma, crispy chicken or a burger, sees the real spice packs that make it lined up in front of the dish, chooses 1, 5 or 10 kg and sends the order on WhatsApp. Dark green page with spice packs and ground spices in front, then a searchable list of every product.">
+<meta name="description" content="نبيع البهارات والخلطات بالكيلو للمطاعم. اختار الأكلة وشوف بهاراتها: شاورما، كرسبي، برگر، بطاطا، مشاوي ومندي، بأوزان 1 و5 و10 كيلو. الطلب يوصل عالواتساب.">
 <meta name="theme-color" content="#194C34">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_IQ">
 <meta property="og:url" content="https://almutahidaspices.com/">
-<meta property="og:title" content="منيو المتحدة للتوابل">
-<meta property="og:description" content="اختار الأكلة اللي بمنيو مطعمك وشوف خلطاتها. الطلب يوصل عالواتساب.">
+<meta property="og:title" content="المتحدة للتوابل: بهارات وخلطات المطاعم">
+<meta property="og:description" content="نبيع البهارات والخلطات بالكيلو للمطاعم. اختار الأكلة وشوف بهاراتها. الطلب يوصل عالواتساب.">
 <meta property="og:image" content="https://almutahidaspices.com/assets/og.jpg">
 <link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
 
@@ -27,7 +27,7 @@
     <img class="mk" src="assets/brand/mark.svg" alt="" width="31" height="45">
     <img class="wm" src="assets/brand/wordmark.svg" alt="الشركة المتحدة للتوابل" width="120" height="32">
   </a>
-  <a class="tomenu" href="#menu">كل الأصناف</a>
+  <a class="tomenu" href="#menu">كل البهارات</a>
   <button type="button" class="bag" id="bagBtn">طلبيتك <b id="bagN">0</b></button>
 </header>
 
@@ -36,13 +36,14 @@
     <nav class="tabs" id="tabs" aria-label="الأكلات"></nav>
     <div class="ttl">
       <h1 id="dName"></h1>
-      <p>اكبس على أي جزء من الأكلة وشوف خلطته.</p>
+      <p>نبيع البهارات والخلطات بالكيلو، مو الأكل الجاهز.</p>
     </div>
     <div class="stage" id="stage">
       <span class="cap" aria-hidden="true"></span>
       <div class="plate" id="plate"><img id="dImg" alt=""><div id="dots"></div></div>
       <svg id="wires" aria-hidden="true"></svg>
-      <div id="labels"></div>
+      <img class="heap" src="assets/heap.webp" alt="" width="1100" height="400">
+      <div id="labels" role="group" aria-label="بهارات هالأكلة"></div>
       <button type="button" class="nav prev" id="prev" aria-label="الأكلة السابقة"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
       <button type="button" class="nav next" id="next" aria-label="الأكلة التالية"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
     </div>
@@ -54,7 +55,7 @@
 
   <section class="menu" id="menu">
     <div class="mh">
-      <h2>كل الأصناف</h2>
+      <div><h2>كل البهارات</h2><p>الأسعار للكيلو الواحد.</p></div>
       <input id="q" type="search" placeholder="دوّر: كمون، كبسة، بطاطا" aria-label="دوّر على صنف" autocomplete="off">
     </div>
     <nav class="chips" id="chips" aria-label="الأقسام"></nav>
@@ -75,8 +76,8 @@
   <div id="oBody"></div>
 </dialog>
 
-<script src="js/config.js"></script>
-<script src="js/catalog.js"></script>
-<script src="js/app.js"></script>
+<script src="js/config.js?v=2"></script>
+<script src="js/catalog.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>

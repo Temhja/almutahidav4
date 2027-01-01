@@ -64,18 +64,19 @@ document.addEventListener("click", e => {
 
 /* ---------- الأكلة ---------- */
 let di = 0, pi = 0;
+const pack = id => `assets/pack/${id}.webp`;
 const dish = () => DISHES[di], part = () => dish().parts[pi];
 const stage = $("stage"), plate = $("plate");
-$("tabs").innerHTML = DISHES.map((d, i) => `<button type="button" data-i="${i}"><img src="assets/dish/${d.id}-t.webp" alt="" width="52" height="46">${d.tab}</button>`).join("");
+$("tabs").innerHTML = DISHES.map((d, i) => `<button type="button" data-i="${i}"><img src="${pack(d.parts[0].p)}" alt="" width="52" height="58">${d.tab}</button>`).join("");
 const src = d => `assets/dish/${d.id}.webp`;
 
 function showDish(i, dir = 1, user = true) {
   di = (i + DISHES.length) % DISHES.length; pi = 0;
   const d = dish();
-  $("dName").textContent = d.name;
+  $("dName").textContent = "بهارات " + d.name;
   $("dImg").src = src(d); $("dImg").alt = d.name;
   $("dots").innerHTML = d.parts.map((p, k) => `<button type="button" data-k="${k}" tabindex="-1" aria-hidden="true" style="left:${p.x}%;top:${p.y}%"></button>`).join("");
-  $("labels").innerHTML = d.parts.map((p, k) => `<button type="button" data-k="${k}" data-at="${p.at}">${p.role}</button>`).join("");
+  $("labels").innerHTML = d.parts.map((p, k) => `<button type="button" data-k="${k}"><img src="${pack(p.p)}" alt=""><span>${p.role}</span></button>`).join("");
   plate.style.setProperty("--dx", `${-60 * dir}px`);
   plate.classList.remove("in"); void plate.offsetWidth; if (user) plate.classList.add("in");
   const tabs = $("tabs");
@@ -88,7 +89,7 @@ function showDish(i, dir = 1, user = true) {
 }
 function showPart(k, user = true) {
   pi = k; const p = ALL.get(part().p);
-  $("mix").innerHTML = `${photo(p)}<div><h2>${esc(p.name)}</h2><p>${part().note}</p><p class="pr">${kiloText(p)}</p></div>${sizes(p.id)}`;
+  $("mix").innerHTML = `<div><h2>${part().role}</h2><p>${part().note}</p><p class="pr">${esc(p.name)}: ${kiloText(p)}</p></div>${sizes(p.id)}`;
   marks(); if (user) viewed(p);
 }
 function marks() {
@@ -97,19 +98,19 @@ function marks() {
     if (box === "labels") { el.classList.toggle("got", inBag(dish().parts[k].p)); el.setAttribute("aria-pressed", k === pi); }
   });
 }
-/* حجم الأكلة ومكان الخطوط */
+/* الأكلة فوگ بالخلف، وعبواتها گدامها، وخط من كل جزء لعبوته */
 function place() {
-  const d = dish(), W = stage.clientWidth, H = stage.clientHeight, big = W > 560;
-  const k = Math.min(W * (big ? .62 : .7) / d.w, H * (big ? .84 : .8) / d.h);
-  const w = d.w * k, h = d.h * k, x0 = (W - w) / 2, y0 = (H - h) / 2;
-  plate.style.width = w + "px"; plate.style.height = h + "px";
+  const d = dish(), W = stage.clientWidth, H = stage.clientHeight, rowH = $("labels").offsetHeight;
+  const top = H * .03, room = H - rowH - top, k = Math.min(W * .5 / d.w, room * 1.08 / d.h);
+  const w = d.w * k, h = d.h * k, x0 = (W - w) / 2;
+  plate.style.width = w + "px"; plate.style.height = h + "px"; plate.style.top = top + h / 2 + "px";
   $("wires").innerHTML = d.parts.map((p, i) => {
-    const l = $("labels").children[i], left = l.offsetLeft, right = p.at[1] === "r", top = p.at[0] === "t";
-    const lx = left + l.offsetWidth * (right ? .3 : .7), ly = top ? l.offsetTop + l.offsetHeight : l.offsetTop;
-    return `<path d="M${lx.toFixed(1)} ${ly.toFixed(1)}L${(x0 + w * p.x / 100).toFixed(1)} ${(y0 + h * p.y / 100).toFixed(1)}"/>`;
+    const l = $("labels").children[i], img = l.firstElementChild;
+    return `<path d="M${(l.offsetLeft + l.offsetWidth / 2).toFixed(1)} ${(H - rowH + img.offsetTop + 8).toFixed(1)}L${(x0 + w * p.x / 100).toFixed(1)} ${(top + h * p.y / 100).toFixed(1)}"/>`;
   }).join("");
   marks();
 }
+$("labels").addEventListener("load", place, true);
 new ResizeObserver(place).observe(stage);
 document.fonts?.ready.then(place);
 $("tabs").onclick = e => { const b = e.target.closest("button"); if (b) showDish(+b.dataset.i, +b.dataset.i >= di ? 1 : -1); };
@@ -131,7 +132,7 @@ function allText() {
   const m = missing(), sum = m.reduce((t, p) => t + price(ALL.get(p.p), 0), 0), ask = m.some(p => !ALL.get(p.p).price);
   $("allBtn").disabled = !m.length;
   $("allBtn").textContent = !m.length ? "كل خلطات هالأكلة صارت بطلبيتك"
-    : `ضيف ${m.length === dish().parts.length ? "كل الخلطات" : m.length === 1 ? "الخلطة الباقية" : "الباقي"}، كيلو من كل وحدة${sum && !ask ? ` · ${fmt(sum)} د.ع` : ""}`;
+    : `ضيف ${m.length === dish().parts.length ? "الكل" : m.length === 1 ? "الباقية" : "الباقي"}، كيلو من كل وحدة${sum && !ask ? `: ${fmt(sum)}` : ""}`;
 }
 $("allBtn").onclick = () => { missing().forEach(p => change(p.p, 0, 1)); refresh(); };
 
@@ -179,7 +180,7 @@ const lineText = b => { const p = ALL.get(b.id), v = price(p, b.s, b.n); return 
 function waLink() {
   const t = totals();
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent([
-    "هلا، أريد أطلب للمطعم.", `رقم الطلب: ${orderNo}`, "", ...bag.map(lineText), "",
+    "هلا، أريد أطلب بهارات للمطعم.", `رقم الطلب: ${orderNo}`, "", ...bag.map(lineText), "",
     `الوزن: ${t.kg} كغم`, `المجموع: ${fmt(t.sum)} د.ع + توصيل بغداد ${fmt(DELIVERY_FEE)}`,
     ...(t.ask ? ["الأصناف بدون سعر: أكدولي سعرها رجاءً"] : []),
     `المطعم: ${who.name}`, `المنطقة: ${who.area}`].join("\n"))}`;
